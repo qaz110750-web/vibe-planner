@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blue Summer Study Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">🌊 Summer Learning Dashboard</p>
+        <h1>Blue Summer Study Planner 🌴</h1>
+        <p>포모도로 타이머, 학습 노트, 코드 메모, 마크다운 기록, 이미지 갤러리를 한 곳에서 관리하세요.</p>
+      </div>
+      <div class="hero-card">
+        <span class="sun">☀️</span>
+        <strong id="todayText">오늘 날짜</strong>
+        <small>오늘도 시원하게 집중해요!</small>
+      </div>
+    </header>
+
+    <nav class="tab-menu" aria-label="기능 메뉴">
+      <button class="tab-button active" data-section="timerSection">⏱ 타이머</button>
+      <button class="tab-button" data-section="studyNoteSection">📘 학습 노트</button>
+      <button class="tab-button" data-section="codeNoteSection">💻 코드 노트</button>
+      <button class="tab-button" data-section="markdownSection">📝 마크다운</button>
+      <button class="tab-button" data-section="gallerySection">🖼 갤러리</button>
+    </nav>
+
+    <main>
+      <section id="timerSection" class="content-section active">
+        <div class="section-heading">
+          <h2>타이머 & 포모도로</h2>
+          <p>일반 타이머와 포모도로 모드를 선택해 학습 시간을 관리하세요.</p>
+        </div>
+
+        <div class="grid two-columns">
+          <article class="card timer-card">
+            <h3>일반 타이머</h3>
+            <label for="customMinutes">학습 시간 설정</label>
+            <div class="inline-control">
+              <input id="customMinutes" type="number" min="1" value="30" />
+              <span>분</span>
+            </div>
+            <div class="timer-display" id="basicTimerDisplay">30:00</div>
+            <div class="button-row">
+              <button id="startBasicTimer" class="primary">시작</button>
+              <button id="pauseBasicTimer">일시정지</button>
+              <button id="resetBasicTimer" class="ghost">초기화</button>
+            </div>
+          </article>
+
+          <article class="card timer-card">
+            <h3>포모도로 타이머 🍉</h3>
+            <p class="mode-label">현재 상태: <strong id="pomodoroModeText">집중 준비</strong></p>
+            <div class="timer-display" id="pomodoroDisplay">25:00</div>
+
+            <div class="settings-grid">
+              <label>집중<input id="focusMinutes" type="number" min="1" value="25" /></label>
+              <label>짧은 휴식<input id="shortBreakMinutes" type="number" min="1" value="5" /></label>
+              <label>긴 휴식<input id="longBreakMinutes" type="number" min="1" value="15" /></label>
+              <label>긴 휴식 주기<input id="longBreakInterval" type="number" min="1" value="4" /></label>
+            </div>
+
+            <p class="session-count">완료한 집중 세션: <strong id="pomodoroCount">0</strong>회</p>
+            <div class="button-row">
+              <button id="startPomodoro" class="primary">시작</button>
+              <button id="pausePomodoro">일시정지</button>
+              <button id="resetPomodoro" class="ghost">초기화</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="studyNoteSection" class="content-section">
+        <div class="section-heading">
+          <h2>학습 노트 및 메모</h2>
+          <p>수업 내용, 복습 내용, 할 일 등을 자유롭게 기록하세요.</p>
+        </div>
+        <div class="grid two-columns">
+          <form id="studyNoteForm" class="card form-card">
+            <h3>새 학습 노트</h3>
+            <input id="studyTitle" type="text" placeholder="제목" required />
+            <textarea id="studyContent" rows="10" placeholder="오늘 배운 내용을 입력하세요." required></textarea>
+            <button class="primary" type="submit">노트 저장</button>
+          </form>
+          <div class="card list-card">
+            <h3>저장된 학습 노트</h3>
+            <div id="studyNoteList" class="item-list empty-message">아직 저장된 노트가 없습니다.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="codeNoteSection" class="content-section">
+        <div class="section-heading">
+          <h2>코드 작성 노트</h2>
+          <p>일반 메모와 분리해서 프로그램 코드를 저장하고 복사할 수 있습니다.</p>
+        </div>
+        <div class="grid two-columns">
+          <form id="codeNoteForm" class="card form-card">
+            <h3>새 코드 노트</h3>
+            <input id="codeTitle" type="text" placeholder="코드 제목" required />
+            <select id="codeLanguage">
+              <option value="HTML">HTML</option>
+              <option value="CSS">CSS</option>
+              <option value="JavaScript">JavaScript</option>
+              <option value="Python">Python</option>
+              <option value="기타">기타</option>
+            </select>
+            <textarea id="codeContent" rows="12" class="code-input" placeholder="코드를 입력하세요." required></textarea>
+            <button class="primary" type="submit">코드 저장</button>
+          </form>
+          <div class="card list-card">
+            <h3>저장된 코드 노트</h3>
+            <div id="codeNoteList" class="item-list empty-message">아직 저장된 코드가 없습니다.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="markdownSection" class="content-section">
+        <div class="section-heading">
+          <h2>마크다운 노트</h2>
+          <p>마크다운 작성 영역과 미리보기 영역을 분리했습니다.</p>
+        </div>
+        <div class="card markdown-card">
+          <div class="markdown-header">
+            <input id="markdownTitle" type="text" placeholder="마크다운 노트 제목" />
+            <button id="saveMarkdown" class="primary">마크다운 저장</button>
+          </div>
+          <div class="markdown-layout">
+            <textarea id="markdownInput" rows="16" placeholder="# 제목&#10;&#10;- 목록&#10;**굵은 글씨**"></textarea>
+            <div id="markdownPreview" class="markdown-preview"></div>
+          </div>
+        </div>
+        <div class="card list-card full-width">
+          <h3>저장된 마크다운 노트</h3>
+          <div id="markdownNoteList" class="item-list empty-message">아직 저장된 마크다운 노트가 없습니다.</div>
+        </div>
+      </section>
+
+      <section id="gallerySection" class="content-section">
+        <div class="section-heading">
+          <h2>이미지 첨부 갤러리</h2>
+          <p>학습 자료 이미지, 캡처, 참고 이미지를 카드 형태로 보관하세요.</p>
+        </div>
+        <form id="imageForm" class="card form-card gallery-form">
+          <input id="imageTitle" type="text" placeholder="이미지 제목" required />
+          <input id="imageFile" type="file" accept="image/*" required />
+          <button class="primary" type="submit">갤러리에 추가</button>
+        </form>
+        <div id="galleryGrid" class="gallery-grid empty-message">아직 등록된 이미지가 없습니다.</div>
+      </section>
+    </main>
+
+    <footer>
+      <p>🌴 Blue Summer Study Planner · HTML / CSS / JavaScript</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
